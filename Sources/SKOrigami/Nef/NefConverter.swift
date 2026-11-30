@@ -498,17 +498,50 @@ class NefConverter {
             if let subs = tags[0x014a] {
                 queue.append(contentsOf: subs.count == 1 ? [subs.value] : (0..<subs.count).map { r32(subs.value + 4 * $0) })
             }
+            if let exif = tags[0x8769] { queue.append(exif.value) }
             queue.append(r32(ifd + 2 + 12 * n))
 
-            if let off = tags[0x0201], let len = tags[0x0202], off.value + len.value <= data.count, len.value > 0 {
-                let slice = data.subdata(in: off.value..<off.value + len.value)
-                if let src = CGImageSourceCreateWithData(slice as CFData, nil),
-                   let props = CGImageSourceCopyPropertiesAtIndex(src, 0, nil) as? [CFString: Any],
-                   let w = props[kCGImagePropertyPixelWidth] as? Int, let h = props[kCGImagePropertyPixelHeight] as? Int {
-                    jpegs.append(JpegSlot(offset: off.value, length: len.value, lengthTagLoc: len.loc, width: w, height: h))
+            addSlot(tags, base: 0)
+
+            // Nikon MakerNote (0x927C in the Exif IFD) holds a PreviewIFD (tag 0x0011) with the
+            // preview most viewers use. Its offsets are relative to the MakerNote's TIFF header.
+            if let mn = tags[0x927c], mn.value + 18 <= data.count,
+               data.subdata(in: mn.value..<mn.value + 6) == Data("Nikon\0".utf8) {
+                let base = mn.value + 10
+                if data[base] == 0x49, data[base + 1] == 0x49 {
+                    let mnIfd = base + r32(base + 4)
+                    if mnIfd + 2 <= data.count {
+                        for i in 0..<r16(mnIfd) where r16(mnIfd + 2 + 12 * i) == 0x0011 {
+                            let previewIfd = base + r32(mnIfd + 2 + 12 * i + 8)
+                            if previewIfd + 2 <= data.count, seen.insert(previewIfd).inserted {
+                                addSlot(readTags(previewIfd), base: base)
+                            }
+                        }
+                    }
                 }
             }
         }
         return jpegs
+
+        func readTags(_ ifd: Int) -> [Int: (count: Int, value: Int, loc: Int)] {
+            var t: [Int: (count: Int, value: Int, loc: Int)] = [:]
+            for i in 0..<r16(ifd) {
+                let o = ifd + 2 + 12 * i
+                t[r16(o)] = (r32(o + 4), r32(o + 8), o + 8)
+            }
+            return t
+        }
+
+        func addSlot(_ tags: [Int: (count: Int, value: Int, loc: Int)], base: Int) {
+            guard let off = tags[0x0201], let len = tags[0x0202], len.value > 0,
+                  base + off.value + len.value <= data.count else { return }
+            let start = base + off.value
+            let slice = data.subdata(in: start..<start + len.value)
+            if let src = CGImageSourceCreateWithData(slice as CFData, nil),
+               let props = CGImageSourceCopyPropertiesAtIndex(src, 0, nil) as? [CFString: Any],
+               let w = props[kCGImagePropertyPixelWidth] as? Int, let h = props[kCGImagePropertyPixelHeight] as? Int {
+                jpegs.append(JpegSlot(offset: start, length: len.value, lengthTagLoc: len.loc, width: w, height: h))
+            }
+        }
     }
 }

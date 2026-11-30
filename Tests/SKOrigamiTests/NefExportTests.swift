@@ -56,7 +56,7 @@ final class NefExportTests: XCTestCase {
         // keep the template slot's dimensions, and fit its slot.
         let templateSlots = NefConverter.findPreviewSlots(in: try Data(contentsOf: template))
         let outSlots = NefConverter.findPreviewSlots(in: data)
-        XCTAssertGreaterThanOrEqual(outSlots.count, 3)
+        XCTAssertGreaterThanOrEqual(outSlots.count, 4, "IFD0 thumbnail, SubIFD previews and MakerNote PreviewIFD")
         XCTAssertEqual(outSlots.map { [$0.width, $0.height] }, templateSlots.map { [$0.width, $0.height] })
         for slot in outSlots {
             let jpg = data.subdata(in: slot.offset..<slot.offset + slot.length)

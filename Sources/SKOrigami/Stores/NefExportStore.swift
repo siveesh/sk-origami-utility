@@ -16,7 +16,7 @@ final class NefExportStore: ObservableObject {
     @Published var counter = "0000"
     @Published var wbRed = "2.0"
     @Published var wbBlue = "1.5"
-    @Published var fillFrame = false          // false = fit (black bars), true = fill (crop)
+    @Published var fillFrame = true           // true = fill (crop), false = fit (black bars)
     @Published var isRunning = false
     @Published var completed = 0
     @Published var log: [String] = []

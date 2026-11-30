@@ -1,6 +1,9 @@
 import SwiftUI
 
 struct NefExportSheet: View {
+    private static let redTip = "Red multiplier (default 2.0, typical 1.0 to 3.0). Higher values make the raw file open cooler (less red), lower values warmer. If images look too orange in Lightroom, raise R; if too blue, lower it."
+    private static let blueTip = "Blue multiplier (default 1.5, typical 1.0 to 3.0). Higher values make the raw file open warmer (less blue), lower values cooler. If images look too blue, raise B; if too orange, lower it."
+
     @Environment(\.dismiss) private var dismiss
     @StateObject private var store = NefExportStore()
 
@@ -53,12 +56,19 @@ struct NefExportSheet: View {
                     Text("White balance")
                     HStack {
                         Text("R"); TextField("R", text: $store.wbRed).frame(width: 60)
+                            .help(Self.redTip)
                         Text("B"); TextField("B", text: $store.wbBlue).frame(width: 60)
+                            .help(Self.blueTip)
                         Toggle("Fill frame (crop)", isOn: $store.fillFrame)
+                            .help("On: the image fills the whole sensor frame and the edges are cropped. Off: the whole image is kept and black bars are added.")
                     }
                 }
             }
             .disabled(store.isRunning)
+
+            Text("White balance tips: these are the camera's red and blue multipliers that your raw converter will undo, so the picture opens looking like the source. Start with R 2.0 and B 1.5. If the result looks too warm (orange), lower R or raise B; if too cool (blue), raise R or lower B. Change by 0.1 at a time, typical range 1.0 to 3.0. Hover over a field for more.")
+                .font(.caption).foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
 
             if store.isRunning || !store.log.isEmpty {
                 ProgressView(value: Double(store.completed), total: Double(max(store.inputs.count, 1)))
