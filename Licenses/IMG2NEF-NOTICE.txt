@@ -1,0 +1,16 @@
+img2nef / nefencode
+===================
+SK Origami's "Image to NEF" feature is based on img2nef, a tool that converts any image
+into a Nikon NEF lossless-compressed raw file.
+
+  Encoder source (Sources/CNefEncode/nefencode.c): Copyright (c) 2025, Horshack
+  Project: img2nef (bundled with the original "Image to NEF" app)
+  License: GNU General Public License, version 3 (see GPL-3.0.txt, and /LICENSE in the
+  source repository)
+
+The donor NEF template files in Resources/NefTemplates are camera files distributed with
+img2nef; they supply the container structure and metadata that the encoded raw data is
+merged into.
+
+Because SK Origami includes this GPL-3.0 code, SK Origami as a whole is distributed under
+GPL-3.0. Corresponding source: https://github.com/siveesh/sk-origami-utility

@@ -15,7 +15,7 @@ For app, packaging, helper-tool, or runtime changes, stage and verify the app bu
 ./script/verify_app_bundle.sh
 ```
 
-The bundle verifier checks that the staged app contains the compiled Liquid Glass icon resources (`Assets.car` and `AppIcon.icns`), the source `AppIcon.icon` document, and all bundled helper tools.
+The bundle verifier also confirms embedded NEF templates and that every bundled Mach-O links only system or in-bundle libraries. It checks that the staged app contains the compiled Liquid Glass icon resources (`Assets.car` and `AppIcon.icns`), the source `AppIcon.icon` document, and all bundled helper tools.
 
 Use release packaging verification for distribution changes:
 
@@ -30,6 +30,7 @@ Use release packaging verification for distribution changes:
 - `DicomDiscScannerTests` covers magic-based DICOM detection, Patient/Study/Series grouping, undefined-length sequences, folder-name sanitization/collisions, and an opt-in scan of a real export.
 - `DicomCopyServiceTests` covers verified copy, report writing, no-overwrite, and rejecting a backup folder inside the source.
 - `DicomDecoderTests` covers DCMTK decoding (unsigned/signed, rescale, window) and `DicomTiffExporterTests` covers 16-bit TIFF output and ImageDescription.
+- `NefExportTests` covers the embedded template list, image collection, a PNG-to-NEF conversion producing a valid TIFF/NEF container, and unknown-camera rejection, replacement of every embedded preview (including the MakerNote preview), default-prefix sanitizing, per-prefix counters, and counter advancement after a conversion.
 - Opt-in tests that read `/Users/siveesh/Downloads/2026-10-29 MRI Scan of L Shoulder` skip when it is absent and assert counts only, never patient fields.
 
 ## Manual Test Checklist
@@ -45,6 +46,9 @@ Use release packaging verification for distribution changes:
 - Confirm optional move-to-Trash settings are off by default and only run when enabled.
 - Confirm Finder double-click extraction routes to the transient progress window.
 - Confirm Settings displays bundled helper availability.
+- Open About (logo 2 is white in Dark Mode) and Help (Contents menu jumps to sections); both come from bundled resources.
+- After signing: `codesign --verify --deep --strict` passes and each helper in `Tools/darwin-arm64` shows TeamIdentifier MURZTM33SD.
+- Convert Images to NEF: choose an image or folder, camera, output folder; confirm NEF files are written and open in a raw converter (not automated), and the source images are unchanged.
 - Import DICOM: choose a disc/folder, confirm counts, pick a backup folder (prompted every time), confirm report, `TIFF/` output, and that eject is off by default and skipped when any file failed verification.
 - Confirm file association setup is user-triggered.
 

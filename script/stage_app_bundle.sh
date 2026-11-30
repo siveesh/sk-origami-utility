@@ -51,6 +51,13 @@ if [[ -d "$ROOT_DIR/Resources/Tools" ]]; then
   cp -R "$ROOT_DIR/Resources/Tools" "$APP_RESOURCES/Tools"
 fi
 
+cp "$ROOT_DIR/Help.md" "$APP_RESOURCES/Help.md"
+cp "$ROOT_DIR/Resources/Images/AboutLogo1.png" "$ROOT_DIR/Resources/Images/AboutLogo2.png" "$APP_RESOURCES/"
+
+if [[ -d "$ROOT_DIR/Resources/NefTemplates" ]]; then
+  cp -R "$ROOT_DIR/Resources/NefTemplates" "$APP_RESOURCES/NefTemplates"
+fi
+
 if [[ -d "$ROOT_DIR/Licenses" ]]; then
   cp -R "$ROOT_DIR/Licenses" "$APP_RESOURCES/Licenses"
 fi
@@ -136,6 +143,10 @@ cat >"$INFO_PLIST" <<PLIST
   <string>$BUNDLE_ID</string>
   <key>LSApplicationCategoryType</key>
   <string>public.app-category.utilities</string>
+  <key>CFBundleShortVersionString</key>
+  <string>0.2.0</string>
+  <key>CFBundleVersion</key>
+  <string>2</string>
   <key>CFBundleName</key>
   <string>$APP_NAME</string>
   <key>CFBundlePackageType</key>

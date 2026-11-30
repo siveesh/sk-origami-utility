@@ -6,6 +6,7 @@ struct SettingsView: View {
     @AppStorage(PreferenceKeys.moveArchiveToTrashAfterExtraction) private var moveArchiveToTrash = false
     @AppStorage(PreferenceKeys.moveFolderToTrashAfterDiskImageCreation) private var moveFolderToTrash = false
     @AppStorage(PreferenceKeys.quitAfterLastWindowCloses) private var quitAfterLastWindowCloses = false
+    @AppStorage(PreferenceKeys.nefDefaultPrefix) private var nefDefaultPrefix = NefNaming.fallbackPrefix
     private let archiveService = ArchiveService()
     private let diskImageService = DiskImageService()
 
@@ -20,6 +21,16 @@ struct SettingsView: View {
 
                 Section("Disk Images") {
                     Toggle("Move Source Folder to Trash", isOn: $moveFolderToTrash)
+                }
+
+                Section("Image to NEF") {
+                    TextField("Default File Name Prefix", text: $nefDefaultPrefix)
+                        .onChange(of: nefDefaultPrefix) { _, new in
+                            let clean = NefNaming.sanitize(new)
+                            if clean != new { nefDefaultPrefix = clean }
+                        }
+                    Text("New conversions start with this prefix, for example \(nefDefaultPrefix.isEmpty ? NefNaming.fallbackPrefix : nefDefaultPrefix)_0000.NEF. The counter for each prefix is remembered and advances after every conversion.")
+                        .font(.caption).foregroundStyle(.secondary)
                 }
 
                 Section("Windows") {

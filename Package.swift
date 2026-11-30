@@ -28,9 +28,11 @@ let package = Package(
                 .linkedLibrary("z"), .linkedLibrary("c++")
             ]
         ),
+        // Nikon NEF lossless encoder from img2nef (GPL-3.0), see Licenses/IMG2NEF-NOTICE.txt.
+        .target(name: "CNefEncode"),
         .executableTarget(
             name: "SKOrigami",
-            dependencies: ["CDicomDecode"],
+            dependencies: ["CDicomDecode", "CNefEncode"],
             resources: [
                 .process("../../Resources")
             ],

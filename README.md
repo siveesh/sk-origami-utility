@@ -105,3 +105,21 @@ Bundled helpers are Apple Silicon only. `script/verify_bundled_tools.sh` rejects
 **File > Import DICOM Disc...** (Shift-Cmd-D) or the toolbar DICOM button opens an import sheet. Choose a mounted disc or folder; SK Origami finds DICOM files by their Part-10 header (no DICOMDIR or file extension required), then copies them into `Patient/Study/Series` folders in a backup folder you pick every time. Each file is SHA-256 verified against a fresh read of the copy, nothing is overwritten, and a JSON report is written to the backup folder. Non-DICOM extras (PDF, video, viewers) are copied under `Other/`.
 
 Optionally, images are decoded with the bundled DCMTK libraries and written to `TIFF/` as 16-bit grayscale TIFFs; rescale slope/intercept and window center/width are stored in the TIFF ImageDescription. Ejecting the disc afterward is off by default and only happens after a fully verified copy. The feature is local-only: no network, no logging of patient fields, and the source disc is never written to. Only the first frame of single-sample grayscale images is exported.
+
+## Image to NEF
+
+**File > Convert Images to NEF...** (Shift-Cmd-E) or the toolbar NEF button wraps JPG, PNG or TIFF images as Nikon mirrorless NEF (lossless-compressed raw) files. Pick an image or folder, a camera model (11 Z-series donor templates are embedded, or choose your own donor NEF), an output folder, a file-name prefix/counter, and white-balance multipliers. The input images are only read. The file name counter is remembered per prefix and advances after every conversion (type a counter to override it once); the default prefix is set in Settings > General > Image to NEF. Each converted file replaces all embedded JPEG previews, and the sheet logs how many were embedded. It is fully local and based on [img2nef](#license).
+
+## Embedded dependencies
+
+Everything the app needs is inside `SK Origami.app`: the DICOM decoder (DCMTK) and the NEF encoder are statically compiled into the executable, and the archive helpers, NEF templates and licenses are copied into `Contents/Resources`. `script/verify_app_bundle.sh` fails the build if any bundled Mach-O links a library outside the system or the bundle (for example Homebrew paths).
+
+## License
+
+SK Origami is licensed under the GNU General Public License v3.0 (see `LICENSE`) because it includes the GPL-3.0 NEF encoder from img2nef (Copyright (c) 2025, Horshack). Third-party notices and SBOMs for DCMTK, img2nef, 7-Zip, unar and tnef are in `Licenses/`.
+
+## About, Help and signing
+
+**SK Origami > About SK Origami** shows the logos, version and contact links (the portrait logo inverts in Dark Mode). **Help > SK Origami Help** opens `Help.md`, a full guide to every screen and feature; it is bundled in the app and edited in the repository root.
+
+`script/sign_app.sh <app> [identity]` deep-signs a staged bundle with the Developer ID Application certificate (every nested Mach-O first, then the app, with Hardened Runtime and a secure timestamp). It does not notarize. The timestamp step contacts Apple's timestamp server at signing time; the app itself never uses the network.
