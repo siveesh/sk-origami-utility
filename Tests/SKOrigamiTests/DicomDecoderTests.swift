@@ -72,3 +72,40 @@ final class DicomDecoderTests: XCTestCase {
         XCTAssertEqual(image.pixels.count, image.rows * image.columns)
     }
 }
+
+import ImageIO
+
+final class DicomTiffExporterTests: XCTestCase {
+    func testWritesSixteenBitGrayTiffWithDescription() throws {
+        let image = DicomImage(rows: 2, columns: 3, bitsStored: 12, isMonochrome1: false,
+                               rescaleSlope: 2, rescaleIntercept: -10, windowCenter: 300, windowWidth: 600,
+                               pixels: [0, 100, 2000, 4095, 65535, 7])
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".tif")
+        defer { try? FileManager.default.removeItem(at: url) }
+        try DicomTiffExporter.write(image, to: url)
+
+        let source = try XCTUnwrap(CGImageSourceCreateWithURL(url as CFURL, nil))
+        let props = try XCTUnwrap(CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any])
+        XCTAssertEqual(props[kCGImagePropertyDepth] as? Int, 16)
+        XCTAssertEqual(props[kCGImagePropertyPixelWidth] as? Int, 3)
+        let tiff = try XCTUnwrap(props[kCGImagePropertyTIFFDictionary] as? [CFString: Any])
+        XCTAssertEqual(tiff[kCGImagePropertyTIFFImageDescription] as? String,
+                       "RescaleSlope=2;RescaleIntercept=-10;WindowCenter=300;WindowWidth=600;BitsStored=12;Photometric=MONOCHROME2")
+    }
+
+    func testExportAllReadsFromBackupCopies() throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        try FileManager.default.createDirectory(at: root.appendingPathComponent("P/S/R"), withIntermediateDirectories: true)
+        let path = "/Users/siveesh/Downloads/2026-10-29 MRI Scan of L Shoulder/DICOM/PN0/STUDY0/SERIES0/IMAGE0"
+        try XCTSkipUnless(FileManager.default.fileExists(atPath: path))
+        try FileManager.default.copyItem(atPath: path, toPath: root.appendingPathComponent("P/S/R/0001-IMAGE0").path)
+        let report = DicomCopyReport(createdAt: Date(), records: [
+            DicomCopyRecord(relativePath: "P/S/R/0001-IMAGE0", size: 1, sha256: "x", status: .copied, detail: nil),
+            DicomCopyRecord(relativePath: "Other/a.pdf", size: 1, sha256: "x", status: .copied, detail: nil)
+        ])
+        let summary = DicomTiffExporter.exportAll(report: report, backupRoot: root)
+        XCTAssertEqual(summary, DicomTiffExportSummary(exported: 1, failed: 0))
+        XCTAssertTrue(FileManager.default.fileExists(atPath: root.appendingPathComponent("TIFF/P/S/R/0001-IMAGE0.tif").path))
+    }
+}
