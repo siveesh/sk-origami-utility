@@ -30,7 +30,7 @@ Use release packaging verification for distribution changes:
 - `DicomDiscScannerTests` covers magic-based DICOM detection, Patient/Study/Series grouping, undefined-length sequences, folder-name sanitization/collisions, and an opt-in scan of a real export.
 - `DicomCopyServiceTests` covers verified copy, report writing, no-overwrite, and rejecting a backup folder inside the source.
 - `DicomDecoderTests` covers DCMTK decoding (unsigned/signed, rescale, window) and `DicomTiffExporterTests` covers 16-bit TIFF output and ImageDescription.
-- `NefExportTests` covers the embedded template list, image collection, a PNG-to-NEF conversion producing a valid TIFF/NEF container, and unknown-camera rejection.
+- `NefExportTests` covers the embedded template list, image collection, a PNG-to-NEF conversion producing a valid TIFF/NEF container, and unknown-camera rejection, replacement of every embedded preview (including the MakerNote preview), default-prefix sanitizing, per-prefix counters, and counter advancement after a conversion.
 - Opt-in tests that read `/Users/siveesh/Downloads/2026-10-29 MRI Scan of L Shoulder` skip when it is absent and assert counts only, never patient fields.
 
 ## Manual Test Checklist

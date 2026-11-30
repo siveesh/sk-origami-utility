@@ -48,7 +48,9 @@ struct NefExportSheet: View {
                     Text("File name")
                     HStack {
                         TextField("Prefix", text: $store.prefix).frame(width: 90)
-                        TextField("Start", text: $store.counter).frame(width: 70)
+                        TextField("Start", text: Binding(get: { store.counter },
+                                                         set: { store.counter = $0; store.counterEdited = true }))
+                            .frame(width: 70)
                         Text("e.g. \(store.prefix)_\(store.counter).NEF").foregroundStyle(.secondary)
                     }
                 }

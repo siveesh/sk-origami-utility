@@ -108,7 +108,7 @@ Optionally, images are decoded with the bundled DCMTK libraries and written to `
 
 ## Image to NEF
 
-**File > Convert Images to NEF...** (Shift-Cmd-E) or the toolbar NEF button wraps JPG, PNG or TIFF images as Nikon mirrorless NEF (lossless-compressed raw) files. Pick an image or folder, a camera model (11 Z-series donor templates are embedded, or choose your own donor NEF), an output folder, a file-name prefix/counter, and white-balance multipliers. The input images are only read. It is fully local and based on [img2nef](#license).
+**File > Convert Images to NEF...** (Shift-Cmd-E) or the toolbar NEF button wraps JPG, PNG or TIFF images as Nikon mirrorless NEF (lossless-compressed raw) files. Pick an image or folder, a camera model (11 Z-series donor templates are embedded, or choose your own donor NEF), an output folder, a file-name prefix/counter, and white-balance multipliers. The input images are only read. The file name counter is remembered per prefix and advances after every conversion (type a counter to override it once); the default prefix is set in Settings > General > Image to NEF. Each converted file replaces all embedded JPEG previews, and the sheet logs how many were embedded. It is fully local and based on [img2nef](#license).
 
 ## Embedded dependencies
 

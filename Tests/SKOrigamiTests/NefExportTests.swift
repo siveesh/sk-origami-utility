@@ -80,3 +80,78 @@ final class NefExportTests: XCTestCase {
         } catch NefError.cameraModelNotFound { } catch { XCTFail("wrong error \(error)") }
     }
 }
+
+final class NefNamingTests: XCTestCase {
+    private func makeDefaults() -> UserDefaults {
+        let name = "NefNamingTests-\(UUID().uuidString)"
+        let d = UserDefaults(suiteName: name)!
+        addTeardownBlock { d.removePersistentDomain(forName: name) }
+        return d
+    }
+
+    func testDefaultPrefixFallsBackAndIsSanitized() {
+        let naming = NefNaming(defaults: makeDefaults())
+        XCTAssertEqual(naming.defaultPrefix, "SK9")
+        naming.defaultPrefix = "Z9 shoot/1"
+        XCTAssertEqual(naming.defaultPrefix, "Z9shoot1")
+        naming.defaultPrefix = "///"
+        XCTAssertEqual(naming.defaultPrefix, "SK9")
+    }
+
+    func testCountersAreRememberedPerPrefix() {
+        let naming = NefNaming(defaults: makeDefaults())
+        XCTAssertEqual(naming.nextCounter(for: "A"), 0)
+        naming.record(prefix: "A", next: 7)
+        naming.record(prefix: "B", next: 100)
+        XCTAssertEqual(naming.nextCounter(for: "A"), 7)
+        XCTAssertEqual(naming.nextCounter(for: "B"), 100)
+        XCTAssertEqual(NefNaming.fileName(prefix: "A", counter: 7), "A_0007.NEF")
+    }
+
+    @MainActor
+    func testStoreStartsFromDefaultPrefixAndAdvancesCounterAfterConversion() async throws {
+        let defaults = makeDefaults()
+        let naming = NefNaming(defaults: defaults)
+        naming.defaultPrefix = "TST"
+        naming.record(prefix: "TST", next: 12)
+
+        let store = NefExportStore(naming: naming)
+        XCTAssertEqual(store.prefix, "TST")
+        XCTAssertEqual(store.counter, "0012")
+
+        // Switching prefix loads that prefix's counter unless the user typed one.
+        store.prefix = "OTHER"
+        XCTAssertEqual(store.counter, "0000")
+        store.prefix = "TST"
+        XCTAssertEqual(store.counter, "0012")
+
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let ctx = CGContext(data: nil, width: 32, height: 24, bitsPerComponent: 8, bytesPerRow: 0,
+                            space: CGColorSpace(name: CGColorSpace.sRGB)!,
+                            bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+        let png = dir.appendingPathComponent("a.png")
+        let dest = CGImageDestinationCreateWithURL(png as CFURL, UTType.png.identifier as CFString, 1, nil)!
+        CGImageDestinationAddImage(dest, ctx.makeImage()!, nil); XCTAssertTrue(CGImageDestinationFinalize(dest))
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+
+        store.inputs = [png, png]
+        store.selectedModel = NefExportStore.customName
+        store.customTemplate = root.appendingPathComponent("Resources/NefTemplates/Z9.NEF")
+        store.outputDir = dir
+        store.convert()
+        while store.isRunning { try await Task.sleep(nanoseconds: 50_000_000) }
+
+        XCTAssertTrue(FileManager.default.fileExists(atPath: dir.appendingPathComponent("TST_0012.NEF").path))
+        XCTAssertTrue(FileManager.default.fileExists(atPath: dir.appendingPathComponent("TST_0013.NEF").path))
+        XCTAssertEqual(store.counter, "0014")
+        XCTAssertEqual(naming.nextCounter(for: "TST"), 14)
+        XCTAssertTrue(store.log.contains { $0.hasPrefix("Embedded 4 of 4") }, "\(store.log)")
+
+        // A manually typed counter is used as-is, then recorded after the run.
+        store.counter = "0100"; store.counterEdited = true
+        store.prefix = "OTHER"
+        XCTAssertEqual(store.counter, "0100")
+    }
+}

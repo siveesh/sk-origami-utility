@@ -66,12 +66,13 @@ class NefConverter {
         let encodedData = try encodeRawData(bayerData: bayerData, width: rawWidth, height: rawHeight)
         
         progress("Merging into Template...")
-        try mergeAndWrite(templatePath: templatePath,
+        let previewReport = try mergeAndWrite(templatePath: templatePath,
                           outputPath: outputPath,
                           encodedData: encodedData,
                           srcImage: srcImage,
                           resizeMode: resizeMode)
         
+        progress(previewReport)
         progress("Success!")
     }
     
@@ -252,7 +253,7 @@ class NefConverter {
                                       outputPath: String,
                                       encodedData: Data,
                                       srcImage: CGImage,
-                                      resizeMode: ResizeMode) throws {
+                                      resizeMode: ResizeMode) throws -> String {
         
         let templateUrl = URL(fileURLWithPath: templatePath)
         var templateData = try Data(contentsOf: templateUrl)
@@ -264,6 +265,7 @@ class NefConverter {
         // Replace every embedded JPEG in the template (thumbnail, mid-size preview, full-size
         // JpgFromRaw), each at its own dimensions, as upstream img2nef does.
         let previews = findPreviewSlots(in: templateData)
+        var replaced = 0
         for slot in previews {
             guard let jpg = renderedJpeg(from: srcImage, width: slot.width, height: slot.height,
                                          maxBytes: slot.length, resizeMode: resizeMode) else { continue }
@@ -273,7 +275,10 @@ class NefConverter {
                                          with: jpg + Data(count: slot.length - jpg.count))
             let lenBytes = withUnsafeBytes(of: UInt32(jpg.count).littleEndian) { Data($0) }
             templateData.replaceSubrange(slot.lengthTagLoc..<slot.lengthTagLoc + 4, with: lenBytes)
+            replaced += 1
         }
+        let previewReport = "Embedded \(replaced) of \(previews.count) preview images"
+            + (replaced == previews.count && replaced > 0 ? "" : " - some template previews were kept")
 
         // Raw Data
         let rawStart = offsets.stripOffset
@@ -292,6 +297,7 @@ class NefConverter {
         }
         
         try newData.write(to: URL(fileURLWithPath: outputPath))
+        return previewReport
     }
     
     /// Draws `image` into a width x height canvas (black background), fitting or filling.
