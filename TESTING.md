@@ -46,6 +46,8 @@ Use release packaging verification for distribution changes:
 - Confirm optional move-to-Trash settings are off by default and only run when enabled.
 - Confirm Finder double-click extraction routes to the transient progress window.
 - Confirm Settings displays bundled helper availability.
+- Open About (logo 2 is white in Dark Mode) and Help (Contents menu jumps to sections); both come from bundled resources.
+- After signing: `codesign --verify --deep --strict` passes and each helper in `Tools/darwin-arm64` shows TeamIdentifier MURZTM33SD.
 - Convert Images to NEF: choose an image or folder, camera, output folder; confirm NEF files are written and open in a raw converter (not automated), and the source images are unchanged.
 - Import DICOM: choose a disc/folder, confirm counts, pick a backup folder (prompted every time), confirm report, `TIFF/` output, and that eject is off by default and skipped when any file failed verification.
 - Confirm file association setup is user-triggered.

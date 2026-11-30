@@ -117,3 +117,9 @@ Everything the app needs is inside `SK Origami.app`: the DICOM decoder (DCMTK) a
 ## License
 
 SK Origami is licensed under the GNU General Public License v3.0 (see `LICENSE`) because it includes the GPL-3.0 NEF encoder from img2nef (Copyright (c) 2025, Horshack). Third-party notices and SBOMs for DCMTK, img2nef, 7-Zip, unar and tnef are in `Licenses/`.
+
+## About, Help and signing
+
+**SK Origami > About SK Origami** shows the logos, version and contact links (the portrait logo inverts in Dark Mode). **Help > SK Origami Help** opens `Help.md`, a full guide to every screen and feature; it is bundled in the app and edited in the repository root.
+
+`script/sign_app.sh <app> [identity]` deep-signs a staged bundle with the Developer ID Application certificate (every nested Mach-O first, then the app, with Hardened Runtime and a secure timestamp). It does not notarize. The timestamp step contacts Apple's timestamp server at signing time; the app itself never uses the network.

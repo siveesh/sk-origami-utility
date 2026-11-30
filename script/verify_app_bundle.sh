@@ -53,6 +53,13 @@ for tool in "${required_tools[@]}"; do
   esac
 done
 
+for resource in Help.md AboutLogo1.png AboutLogo2.png; do
+  if [[ ! -s "$RESOURCES_DIR/$resource" ]]; then
+    echo "Missing resource in app bundle: $resource"
+    exit 1
+  fi
+done
+
 for template in Z9 Z8 Z6III; do
   if [[ ! -s "$RESOURCES_DIR/NefTemplates/$template.NEF" ]]; then
     echo "Missing embedded NEF template: $template"
@@ -73,7 +80,7 @@ while IFS= read -r macho; do
     echo "$external"
     exit 1
   fi
-done < <(find "$APP_BUNDLE/Contents" -type f \( -perm -111 -o -name '*.so' -o -name '*.dylib' \))
+done < <(find "$APP_BUNDLE/Contents" -type f \( -perm -u+x -o -name '*.so' -o -name '*.dylib' \))
 
 if find "$APP_BUNDLE/Contents" -type l | grep -q .; then
   echo "App bundle contains symlinks; bundled helpers must be copied, not linked."

@@ -5,6 +5,7 @@ import SwiftUI
 struct SKOrigamiApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @StateObject private var workspace = ArchiveWorkspaceStore()
+    @Environment(\.openWindow) private var openWindow
 
     var body: some Scene {
         WindowGroup {
@@ -13,6 +14,13 @@ struct SKOrigamiApp: App {
                 .frame(minWidth: 980, minHeight: 640)
         }
         .commands {
+            CommandGroup(replacing: .appInfo) {
+                Button("About SK Origami") { openWindow(id: "about") }
+            }
+            CommandGroup(replacing: .help) {
+                Button("SK Origami Help") { openWindow(id: "help") }
+                    .keyboardShortcut("?", modifiers: .command)
+            }
             CommandGroup(after: .newItem) {
                 Button("Open Archive...") {
                     workspace.presentOpenPanel()
@@ -40,6 +48,17 @@ struct SKOrigamiApp: App {
                 .keyboardShortcut("e", modifiers: [.command, .shift])
             }
         }
+
+        Window("About SK Origami", id: "about") {
+            AboutView()
+        }
+        .windowResizability(.contentSize)
+        .windowStyle(.hiddenTitleBar)
+
+        Window("SK Origami Help", id: "help") {
+            HelpView()
+        }
+        .defaultSize(width: 760, height: 640)
 
         Settings {
             SettingsView()
