@@ -1,0 +1,21 @@
+{
+  "spdxVersion": "SPDX-2.3",
+  "dataLicense": "CC0-1.0",
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "name": "DCMTK-3.7.1-static-libs",
+  "documentNamespace": "https://skorigami.local/spdx/dcmtk-3.7.1",
+  "creationInfo": { "created": "2026-11-30T00:00:00Z", "creators": ["Tool: manual"] },
+  "packages": [
+    {
+      "SPDXID": "SPDXRef-DCMTK",
+      "name": "DCMTK",
+      "versionInfo": "3.7.1",
+      "supplier": "Organization: OFFIS e.V.",
+      "downloadLocation": "https://github.com/DCMTK/dcmtk/archive/refs/tags/DCMTK-3.7.1.tar.gz",
+      "licenseConcluded": "BSD-3-Clause",
+      "licenseDeclared": "BSD-3-Clause",
+      "copyrightText": "Copyright (C) 1994-2026, OFFIS e.V.",
+      "comment": "Static arm64 libs (dcmdata, dcmimgle, dcmimage, dcmjpeg, dcmjpls, ofstd, oflog, oficonv) linked into SK Origami for local DICOM decoding. Includes IJG 6b (dcmjpeg), CharLS (dcmjpls); full notices in Licenses/DCMTK-COPYRIGHT.txt. Binary distribution must acknowledge the Independent JPEG Group."
+    }
+  ]
+}
