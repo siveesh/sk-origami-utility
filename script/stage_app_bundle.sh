@@ -11,6 +11,8 @@ APP_BUNDLE="$2"
 APP_NAME="SK Origami"
 BUNDLE_ID="com.skorigami.app"
 MIN_SYSTEM_VERSION="14.0"
+APP_VERSION="${APP_VERSION:-0.4.0}"
+APP_BUILD="${APP_BUILD:-4}"
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 APP_CONTENTS="$APP_BUNDLE/Contents"
@@ -144,9 +146,9 @@ cat >"$INFO_PLIST" <<PLIST
   <key>LSApplicationCategoryType</key>
   <string>public.app-category.utilities</string>
   <key>CFBundleShortVersionString</key>
-  <string>0.2.0</string>
+  <string>$APP_VERSION</string>
   <key>CFBundleVersion</key>
-  <string>2</string>
+  <string>$APP_BUILD</string>
   <key>CFBundleName</key>
   <string>$APP_NAME</string>
   <key>CFBundlePackageType</key>
