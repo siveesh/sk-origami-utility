@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <rect x="490" y="205" width="20" height="26" rx="6" fill="#FFFFFF"/>
+  <rect x="514" y="241" width="20" height="26" rx="6" fill="#FFFFFF"/>
+  <rect x="490" y="277" width="20" height="26" rx="6" fill="#FFFFFF"/>
+  <rect x="514" y="313" width="20" height="26" rx="6" fill="#FFFFFF"/>
+  <rect x="490" y="349" width="20" height="26" rx="6" fill="#FFFFFF"/>
+  <rect x="514" y="385" width="20" height="26" rx="6" fill="#FFFFFF"/>
+  <rect x="490" y="421" width="20" height="26" rx="6" fill="#FFFFFF"/>
+  <rect x="514" y="457" width="20" height="26" rx="6" fill="#FFFFFF"/>
+  <rect x="490" y="493" width="20" height="26" rx="6" fill="#FFFFFF"/>
+  <rect x="514" y="529" width="20" height="26" rx="6" fill="#FFFFFF"/>
+  <rect x="490" y="565" width="20" height="26" rx="6" fill="#FFFFFF"/>
+  <rect x="514" y="601" width="20" height="26" rx="6" fill="#FFFFFF"/>
+  <rect x="490" y="637" width="20" height="26" rx="6" fill="#FFFFFF"/>
+  <rect x="514" y="673" width="20" height="26" rx="6" fill="#FFFFFF"/>
+  <path fill="#FFFFFF" fill-rule="evenodd" d="M474 716h76c18 0 32 14 32 32v52c0 18-14 32-32 32h-76c-18 0-32-14-32-32v-52c0-18 14-32 32-32Zm14 34a18 18 0 0 0-18 18v24a18 18 0 0 0 18 18h48a18 18 0 0 0 18-18v-24a18 18 0 0 0-18-18Z"/>
+</svg>

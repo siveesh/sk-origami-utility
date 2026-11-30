@@ -27,6 +27,10 @@ Use release packaging verification for distribution changes:
 
 - `ArchiveFormatTests` covers compound extensions, multipart archive family detection, primary archive selection, and password-prompt output detection.
 - `DiskImageServiceTests` covers disk-image output-name sanitization and DMG/ISO default detection.
+- `DicomDiscScannerTests` covers magic-based DICOM detection, Patient/Study/Series grouping, undefined-length sequences, folder-name sanitization/collisions, and an opt-in scan of a real export.
+- `DicomCopyServiceTests` covers verified copy, report writing, no-overwrite, and rejecting a backup folder inside the source.
+- `DicomDecoderTests` covers DCMTK decoding (unsigned/signed, rescale, window) and `DicomTiffExporterTests` covers 16-bit TIFF output and ImageDescription.
+- Opt-in tests that read `/Users/siveesh/Downloads/2026-10-29 MRI Scan of L Shoulder` skip when it is absent and assert counts only, never patient fields.
 
 ## Manual Test Checklist
 
@@ -41,6 +45,7 @@ Use release packaging verification for distribution changes:
 - Confirm optional move-to-Trash settings are off by default and only run when enabled.
 - Confirm Finder double-click extraction routes to the transient progress window.
 - Confirm Settings displays bundled helper availability.
+- Import DICOM: choose a disc/folder, confirm counts, pick a backup folder (prompted every time), confirm report, `TIFF/` output, and that eject is off by default and skipped when any file failed verification.
 - Confirm file association setup is user-triggered.
 
 ## Install Verification

@@ -13,6 +13,7 @@ final class ArchiveWorkspaceStore: ObservableObject {
     @Published var isShowingCreateSheet = false
     @Published var isShowingExtractSheet = false
     @Published var isShowingPasswordVault = false
+    @Published var isShowingDicomImport = false
     @Published var diskImageJobs: [DiskImageJob] = []
     @Published var passwordRecords: [PasswordRecord] = []
     @Published var lastError: String?
