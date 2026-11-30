@@ -1,0 +1,196 @@
+{
+  "color-space-for-untagged-svg-colors": "display-p3",
+  "fill": {
+    "automatic-gradient": "srgb:0.02353,0.11373,0.44706,1.00000"
+  },
+  "fill-specializations": [
+    {
+      "appearance": "dark",
+      "value": {
+        "solid": "srgb:0.01176,0.03137,0.09804,1.00000"
+      }
+    },
+    {
+      "appearance": "tinted",
+      "value": "system-light"
+    }
+  ],
+  "groups": [
+    {
+      "blur-material": 0.72,
+      "hidden": false,
+      "layers": [
+        {
+          "blend-mode": "normal",
+          "fill-specializations": [
+            {
+              "appearance": "dark",
+              "value": {
+                "solid": "srgb:0.96078,0.97255,1.00000,1.00000"
+              }
+            },
+            {
+              "appearance": "tinted",
+              "value": {
+                "solid": "srgb:1.00000,1.00000,1.00000,1.00000"
+              }
+            }
+          ],
+          "glass": true,
+          "hidden": false,
+          "image-name": "04-zipper-highlights.svg",
+          "name": "Zipper and specular highlights",
+          "opacity": 1,
+          "position": {
+            "scale": 0.95,
+            "translation-in-points": [
+              0,
+              8
+            ]
+          }
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.28
+      },
+      "specular": true,
+      "translucency": {
+        "enabled": true,
+        "value": 0.48
+      }
+    },
+    {
+      "blur-material": 0.46,
+      "hidden": false,
+      "layers": [
+        {
+          "blend-mode": "normal",
+          "fill-specializations": [
+            {
+              "appearance": "dark",
+              "value": {
+                "solid": "srgb:0.91373,0.92941,0.98039,1.00000"
+              }
+            },
+            {
+              "appearance": "tinted",
+              "value": {
+                "solid": "srgb:1.00000,1.00000,1.00000,1.00000"
+              }
+            }
+          ],
+          "glass": true,
+          "hidden": false,
+          "image-name": "03-origami-boat.svg",
+          "name": "Origami boat",
+          "opacity": 1,
+          "position": {
+            "scale": 0.95,
+            "translation-in-points": [
+              0,
+              8
+            ]
+          }
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.46
+      },
+      "specular": true,
+      "translucency": {
+        "enabled": true,
+        "value": 0.36
+      }
+    },
+    {
+      "blur-material": 0.24,
+      "hidden": false,
+      "layers": [
+        {
+          "blend-mode": "normal",
+          "fill-specializations": [
+            {
+              "appearance": "dark",
+              "value": {
+                "solid": "srgb:0.78039,0.85882,1.00000,1.00000"
+              }
+            },
+            {
+              "appearance": "tinted",
+              "value": {
+                "solid": "srgb:0.90196,0.92157,0.96863,1.00000"
+              }
+            }
+          ],
+          "glass": true,
+          "hidden": false,
+          "image-name": "02-archive-fan.svg",
+          "name": "Archive color fan",
+          "opacity": 0.62,
+          "position": {
+            "scale": 0.95,
+            "translation-in-points": [
+              0,
+              34
+            ]
+          }
+        }
+      ],
+      "shadow": {
+        "kind": "layer-color",
+        "opacity": 0.22
+      },
+      "specular": true,
+      "translucency": {
+        "enabled": true,
+        "value": 0.26
+      }
+    },
+    {
+      "blur-material": 0.1,
+      "hidden": false,
+      "layers": [
+        {
+          "blend-mode": "screen",
+          "fill-specializations": [
+            {
+              "appearance": "dark",
+              "value": {
+                "solid": "srgb:0.18039,0.72941,1.00000,0.62000"
+              }
+            },
+            {
+              "appearance": "tinted",
+              "value": {
+                "solid": "srgb:1.00000,1.00000,1.00000,0.42000"
+              }
+            }
+          ],
+          "glass": true,
+          "hidden": false,
+          "image-name": "01-rear-glass-fold.svg",
+          "name": "Rear glass fold",
+          "opacity": 0.5,
+          "position": {
+            "scale": 1,
+            "translation-in-points": [
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "shadow": {
+        "kind": "none",
+        "opacity": 0
+      },
+      "specular": true,
+      "translucency": {
+        "enabled": true,
+        "value": 0.18
+      }
+    }
+  ]
+}

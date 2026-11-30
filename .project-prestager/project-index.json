@@ -1,0 +1,389 @@
+{
+  "aiUsageFiles" : [
+    "Sources\/SKOrigami\/Models\/ArchiveFormat.swift",
+    "Sources\/SKOrigami\/Models\/ArchiveModels.swift",
+    "Sources\/SKOrigami\/Models\/DiskImageModels.swift",
+    "Sources\/SKOrigami\/Models\/DropBehavior.swift",
+    "Sources\/SKOrigami\/Models\/ExtractionJob.swift",
+    "Sources\/SKOrigami\/Models\/Preferences.swift"
+  ],
+  "buildFiles" : [
+    "Package.swift"
+  ],
+  "dependencyFiles" : [
+    "Package.swift"
+  ],
+  "files" : [
+    {
+      "category" : "other",
+      "modifiedAt" : "2026-05-29T11:00:00Z",
+      "path" : ".DS_Store"
+    },
+    {
+      "category" : "other",
+      "modifiedAt" : "2026-05-29T10:30:20Z",
+      "path" : ".codex\/environments\/environment.toml"
+    },
+    {
+      "category" : "other",
+      "modifiedAt" : "2026-05-29T10:30:20Z",
+      "path" : ".gitignore"
+    },
+    {
+      "category" : "governance",
+      "modifiedAt" : "2026-06-06T07:31:55Z",
+      "path" : "AGENTS.md"
+    },
+    {
+      "category" : "documentation",
+      "modifiedAt" : "2026-05-29T11:10:41Z",
+      "path" : "Context.md"
+    },
+    {
+      "category" : "other",
+      "modifiedAt" : "2026-05-29T10:51:24Z",
+      "path" : "Licenses\/SEVENZIP-SBOM.spdx.json"
+    },
+    {
+      "category" : "other",
+      "modifiedAt" : "2026-05-29T10:51:24Z",
+      "path" : "Licenses\/TNEF-COPYING.txt"
+    },
+    {
+      "category" : "other",
+      "modifiedAt" : "2026-05-29T10:51:24Z",
+      "path" : "Licenses\/TNEF-SBOM.spdx.json"
+    },
+    {
+      "category" : "other",
+      "modifiedAt" : "2026-05-29T10:51:24Z",
+      "path" : "Licenses\/UNAR-LICENSE.txt"
+    },
+    {
+      "category" : "other",
+      "modifiedAt" : "2026-05-29T10:51:24Z",
+      "path" : "Licenses\/UNAR-SBOM.spdx.json"
+    },
+    {
+      "category" : "build",
+      "modifiedAt" : "2026-05-29T10:26:21Z",
+      "path" : "Package.swift"
+    },
+    {
+      "category" : "documentation",
+      "modifiedAt" : "2026-06-06T07:07:18Z",
+      "path" : "README.md"
+    },
+    {
+      "category" : "other",
+      "modifiedAt" : "2026-05-29T10:29:56Z",
+      "path" : "Resources\/AppIcon.icns"
+    },
+    {
+      "category" : "other",
+      "modifiedAt" : "2026-05-29T10:26:21Z",
+      "path" : "Resources\/AppIcon.iconset\/.gitkeep"
+    },
+    {
+      "category" : "other",
+      "modifiedAt" : "2026-05-29T10:29:55Z",
+      "path" : "Resources\/AppIcon.iconset\/icon_1024x1024.png"
+    },
+    {
+      "category" : "other",
+      "modifiedAt" : "2026-05-29T10:29:55Z",
+      "path" : "Resources\/AppIcon.iconset\/icon_128x128.png"
+    },
+    {
+      "category" : "other",
+      "modifiedAt" : "2026-05-29T10:29:55Z",
+      "path" : "Resources\/AppIcon.iconset\/icon_128x128@2x.png"
+    },
+    {
+      "category" : "other",
+      "modifiedAt" : "2026-05-29T10:29:55Z",
+      "path" : "Resources\/AppIcon.iconset\/icon_16x16.png"
+    },
+    {
+      "category" : "other",
+      "modifiedAt" : "2026-05-29T10:29:55Z",
+      "path" : "Resources\/AppIcon.iconset\/icon_16x16@2x.png"
+    },
+    {
+      "category" : "other",
+      "modifiedAt" : "2026-05-29T10:29:55Z",
+      "path" : "Resources\/AppIcon.iconset\/icon_256x256.png"
+    },
+    {
+      "category" : "other",
+      "modifiedAt" : "2026-05-29T10:29:55Z",
+      "path" : "Resources\/AppIcon.iconset\/icon_256x256@2x.png"
+    },
+    {
+      "category" : "other",
+      "modifiedAt" : "2026-05-29T10:29:55Z",
+      "path" : "Resources\/AppIcon.iconset\/icon_32x32.png"
+    },
+    {
+      "category" : "other",
+      "modifiedAt" : "2026-05-29T10:29:55Z",
+      "path" : "Resources\/AppIcon.iconset\/icon_32x32@2x.png"
+    },
+    {
+      "category" : "other",
+      "modifiedAt" : "2026-05-29T10:29:55Z",
+      "path" : "Resources\/AppIcon.iconset\/icon_512x512.png"
+    },
+    {
+      "category" : "other",
+      "modifiedAt" : "2026-05-29T10:29:55Z",
+      "path" : "Resources\/AppIcon.iconset\/icon_512x512@2x.png"
+    },
+    {
+      "category" : "other",
+      "modifiedAt" : "2026-05-29T10:29:55Z",
+      "path" : "Resources\/AppIcon.iconset\/icon_64x64.png"
+    },
+    {
+      "category" : "other",
+      "modifiedAt" : "2026-05-29T10:29:45Z",
+      "path" : "Resources\/Images\/AppIconSource.png"
+    },
+    {
+      "category" : "other",
+      "modifiedAt" : "2026-05-29T10:51:24Z",
+      "path" : "Resources\/Tools\/darwin-arm64\/7z.so"
+    },
+    {
+      "category" : "other",
+      "modifiedAt" : "2026-05-29T10:51:24Z",
+      "path" : "Resources\/Tools\/darwin-arm64\/7zz"
+    },
+    {
+      "category" : "other",
+      "modifiedAt" : "2026-05-29T10:51:24Z",
+      "path" : "Resources\/Tools\/darwin-arm64\/lsar"
+    },
+    {
+      "category" : "other",
+      "modifiedAt" : "2026-05-29T10:51:24Z",
+      "path" : "Resources\/Tools\/darwin-arm64\/tnef"
+    },
+    {
+      "category" : "other",
+      "modifiedAt" : "2026-05-29T10:51:24Z",
+      "path" : "Resources\/Tools\/darwin-arm64\/unar"
+    },
+    {
+      "category" : "source",
+      "modifiedAt" : "2026-05-30T09:28:06Z",
+      "path" : "Sources\/SKOrigami\/App\/SKOrigamiApp.swift"
+    },
+    {
+      "category" : "source",
+      "modifiedAt" : "2026-06-04T07:51:18Z",
+      "path" : "Sources\/SKOrigami\/Models\/ArchiveFormat.swift"
+    },
+    {
+      "category" : "source",
+      "modifiedAt" : "2026-05-29T10:58:24Z",
+      "path" : "Sources\/SKOrigami\/Models\/ArchiveModels.swift"
+    },
+    {
+      "category" : "source",
+      "modifiedAt" : "2026-05-29T11:47:01Z",
+      "path" : "Sources\/SKOrigami\/Models\/DiskImageModels.swift"
+    },
+    {
+      "category" : "source",
+      "modifiedAt" : "2026-05-29T11:56:58Z",
+      "path" : "Sources\/SKOrigami\/Models\/DropBehavior.swift"
+    },
+    {
+      "category" : "source",
+      "modifiedAt" : "2026-05-30T09:28:06Z",
+      "path" : "Sources\/SKOrigami\/Models\/ExtractionJob.swift"
+    },
+    {
+      "category" : "source",
+      "modifiedAt" : "2026-05-29T11:47:30Z",
+      "path" : "Sources\/SKOrigami\/Models\/Preferences.swift"
+    },
+    {
+      "category" : "source",
+      "modifiedAt" : "2026-06-04T14:17:15Z",
+      "path" : "Sources\/SKOrigami\/Services\/ArchiveService.swift"
+    },
+    {
+      "category" : "source",
+      "modifiedAt" : "2026-05-29T11:51:25Z",
+      "path" : "Sources\/SKOrigami\/Services\/DiskImageService.swift"
+    },
+    {
+      "category" : "source",
+      "modifiedAt" : "2026-05-29T10:59:34Z",
+      "path" : "Sources\/SKOrigami\/Services\/FileAssociationService.swift"
+    },
+    {
+      "category" : "source",
+      "modifiedAt" : "2026-05-29T10:27:36Z",
+      "path" : "Sources\/SKOrigami\/Services\/PasswordVault.swift"
+    },
+    {
+      "category" : "source",
+      "modifiedAt" : "2026-05-30T09:37:55Z",
+      "path" : "Sources\/SKOrigami\/Services\/ProcessRunner.swift"
+    },
+    {
+      "category" : "source",
+      "modifiedAt" : "2026-06-04T15:07:07Z",
+      "path" : "Sources\/SKOrigami\/Stores\/ArchiveWorkspaceStore.swift"
+    },
+    {
+      "category" : "source",
+      "modifiedAt" : "2026-05-29T10:27:36Z",
+      "path" : "Sources\/SKOrigami\/Support\/String+Lines.swift"
+    },
+    {
+      "category" : "source",
+      "modifiedAt" : "2026-05-29T11:47:34Z",
+      "path" : "Sources\/SKOrigami\/Support\/URL+FileSystem.swift"
+    },
+    {
+      "category" : "source",
+      "modifiedAt" : "2026-05-29T11:57:43Z",
+      "path" : "Sources\/SKOrigami\/Views\/ArchiveDetailView.swift"
+    },
+    {
+      "category" : "source",
+      "modifiedAt" : "2026-05-29T11:57:27Z",
+      "path" : "Sources\/SKOrigami\/Views\/ContentView.swift"
+    },
+    {
+      "category" : "source",
+      "modifiedAt" : "2026-06-04T07:52:17Z",
+      "path" : "Sources\/SKOrigami\/Views\/CreateArchiveSheet.swift"
+    },
+    {
+      "category" : "source",
+      "modifiedAt" : "2026-05-29T11:48:12Z",
+      "path" : "Sources\/SKOrigami\/Views\/DiskImageQueueView.swift"
+    },
+    {
+      "category" : "source",
+      "modifiedAt" : "2026-05-29T11:49:09Z",
+      "path" : "Sources\/SKOrigami\/Views\/DropTargetView.swift"
+    },
+    {
+      "category" : "source",
+      "modifiedAt" : "2026-05-29T10:29:27Z",
+      "path" : "Sources\/SKOrigami\/Views\/ExtractSheet.swift"
+    },
+    {
+      "category" : "source",
+      "modifiedAt" : "2026-06-04T15:04:16Z",
+      "path" : "Sources\/SKOrigami\/Views\/ExtractionProgressView.swift"
+    },
+    {
+      "category" : "source",
+      "modifiedAt" : "2026-05-29T10:29:27Z",
+      "path" : "Sources\/SKOrigami\/Views\/PasswordVaultView.swift"
+    },
+    {
+      "category" : "source",
+      "modifiedAt" : "2026-05-29T11:52:32Z",
+      "path" : "Sources\/SKOrigami\/Views\/SettingsView.swift"
+    },
+    {
+      "category" : "source",
+      "modifiedAt" : "2026-05-29T10:43:03Z",
+      "path" : "Sources\/SKOrigami\/Views\/SidebarView.swift"
+    },
+    {
+      "category" : "test",
+      "modifiedAt" : "2026-06-04T14:17:23Z",
+      "path" : "Tests\/SKOrigamiTests\/ArchiveFormatTests.swift"
+    },
+    {
+      "category" : "test",
+      "modifiedAt" : "2026-05-29T11:50:05Z",
+      "path" : "Tests\/SKOrigamiTests\/DiskImageServiceTests.swift"
+    },
+    {
+      "category" : "documentation",
+      "modifiedAt" : "2026-05-29T11:50:20Z",
+      "path" : "architecture.md"
+    },
+    {
+      "category" : "documentation",
+      "modifiedAt" : "2026-05-29T10:55:36Z",
+      "path" : "docs\/ArchiveAppBenchmark.md"
+    },
+    {
+      "category" : "script",
+      "modifiedAt" : "2026-06-04T07:58:00Z",
+      "path" : "script\/build_and_run.sh"
+    },
+    {
+      "category" : "script",
+      "modifiedAt" : "2026-06-04T07:58:05Z",
+      "path" : "script\/package_release.sh"
+    },
+    {
+      "category" : "script",
+      "modifiedAt" : "2026-06-04T07:56:59Z",
+      "path" : "script\/stage_app_bundle.sh"
+    },
+    {
+      "category" : "script",
+      "modifiedAt" : "2026-05-29T10:58:24Z",
+      "path" : "script\/verify_app_bundle.sh"
+    },
+    {
+      "category" : "script",
+      "modifiedAt" : "2026-05-29T10:56:08Z",
+      "path" : "script\/verify_bundled_tools.sh"
+    }
+  ],
+  "governanceConflicts" : [
+
+  ],
+  "likelyStaleDocumentation" : [
+
+  ],
+  "missingDocumentationFiles" : [
+    "ARCHITECTURE.md",
+    "PROJECT_CONTEXT.md",
+    "ROADMAP.md",
+    "CHANGELOG.md",
+    "AI_USAGE.md",
+    "TESTING.md",
+    "SECURITY.md",
+    "CONTRIBUTING.md"
+  ],
+  "missingGovernanceFiles" : [
+    "skill.md or SKILL.md"
+  ],
+  "modulePaths" : [
+    "Sources\/SKOrigami"
+  ],
+  "presentDocumentationFiles" : [
+    "README.md"
+  ],
+  "presentGovernanceFiles" : [
+    "AGENTS.md"
+  ],
+  "privacySensitiveFiles" : [
+    "Sources\/SKOrigami\/Services\/PasswordVault.swift",
+    "Sources\/SKOrigami\/Views\/PasswordVaultView.swift"
+  ],
+  "projectType" : "Swift Package \/ macOS app",
+  "riskNotes" : [
+    "Missing governance files: skill.md or SKILL.md",
+    "Missing documentation files: ARCHITECTURE.md, PROJECT_CONTEXT.md, ROADMAP.md, CHANGELOG.md, AI_USAGE.md, TESTING.md, SECURITY.md, CONTRIBUTING.md",
+    "Review privacy-sensitive paths before agent implementation."
+  ],
+  "rootPath" : "\/Users\/siveesh\/Documents\/My Backups\/Codex Projects\/SK Origami",
+  "scannedAt" : "2026-06-06T07:31:55Z",
+  "todoCount" : 0
+}

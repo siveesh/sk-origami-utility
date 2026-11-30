@@ -88,9 +88,11 @@ swift test
 
 ## Icon
 
-The generated app icon source is stored at `Resources/Images/AppIconSource.png`, and the macOS bundle icon is stored at `Resources/AppIcon.icns`.
+The app icon source is stored as an Apple Icon Composer document at `Resources/AppIcon.icon`. It uses a single layered Liquid Glass structure with separate glass depths for the folded-paper origami mark, archive color fan, rear glass folds, and zipper/specular detail. The document includes Default, Dark, and tinted/mono appearance behavior through Icon Composer specializations.
 
-Apple Icon Composer is installed on this machine, but its bundled `ictool` exports from existing `.icon` documents rather than creating them from a PNG in a noninteractive flow. The current checked-in app icon was composed from the generated source image using the standard macOS iconset plus `iconutil` path.
+`script/stage_app_bundle.sh` compiles the `.icon` document with `actool` when the installed Xcode toolchain supports it, copies the layered `AppIcon.icon` document into the app bundle, writes `Assets.car`, and keeps `Resources/AppIcon.icns` as the compatibility fallback.
+
+The flattened marketing/communication export is stored at `Resources/Images/AppIconMarketing.png`. `Resources/Images/AppIconSource.png` and `Resources/AppIcon.icns` are generated from the same Icon Composer document.
 
 ## Bundled Tools
 

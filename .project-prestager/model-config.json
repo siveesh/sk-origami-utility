@@ -1,0 +1,12 @@
+{
+  "huggingFaceModelID" : "lmstudio-community\/gemma-4-31B-it-MLX-4bit",
+  "huggingFaceSourceURL" : "https:\/\/huggingface.co\/lmstudio-community\/gemma-4-31B-it-MLX-4bit",
+  "maxContextTokens" : 32768,
+  "modelPath" : "",
+  "primaryModel" : "Gemma 4 31B IT MLX",
+  "runtime" : "MLX",
+  "structuredOutputMode" : true,
+  "temperature" : 0.2,
+  "topP" : 0.9,
+  "visionEnabled" : true
+}

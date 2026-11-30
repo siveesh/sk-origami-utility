@@ -28,6 +28,25 @@ if [[ -f "$ROOT_DIR/Resources/AppIcon.icns" ]]; then
   cp "$ROOT_DIR/Resources/AppIcon.icns" "$APP_RESOURCES/AppIcon.icns"
 fi
 
+if [[ -d "$ROOT_DIR/Resources/AppIcon.icon" ]]; then
+  cp -R "$ROOT_DIR/Resources/AppIcon.icon" "$APP_RESOURCES/AppIcon.icon"
+
+  if xcrun --find actool >/dev/null 2>&1; then
+    ICON_BUILD_DIR="$(mktemp -d)"
+    mkdir -p "$ICON_BUILD_DIR/out"
+    xcrun actool "$ROOT_DIR/Resources/AppIcon.icon" \
+      --compile "$ICON_BUILD_DIR/out" \
+      --platform macosx \
+      --minimum-deployment-target "$MIN_SYSTEM_VERSION" \
+      --app-icon AppIcon \
+      --output-partial-info-plist "$ICON_BUILD_DIR/partial.plist" \
+      --output-format human-readable-text
+    cp "$ICON_BUILD_DIR/out/AppIcon.icns" "$APP_RESOURCES/AppIcon.icns"
+    cp "$ICON_BUILD_DIR/out/Assets.car" "$APP_RESOURCES/Assets.car"
+    rm -rf "$ICON_BUILD_DIR"
+  fi
+fi
+
 if [[ -d "$ROOT_DIR/Resources/Tools" ]]; then
   cp -R "$ROOT_DIR/Resources/Tools" "$APP_RESOURCES/Tools"
 fi
@@ -110,6 +129,8 @@ cat >"$INFO_PLIST" <<PLIST
   <key>CFBundleExecutable</key>
   <string>$APP_NAME</string>
   <key>CFBundleIconFile</key>
+  <string>AppIcon</string>
+  <key>CFBundleIconName</key>
   <string>AppIcon</string>
   <key>CFBundleIdentifier</key>
   <string>$BUNDLE_ID</string>

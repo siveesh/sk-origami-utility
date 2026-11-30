@@ -4,6 +4,7 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 APP_BUNDLE="$ROOT_DIR/dist/SK Origami.app"
 TOOLS_DIR="$APP_BUNDLE/Contents/Resources/Tools/darwin-arm64"
+RESOURCES_DIR="$APP_BUNDLE/Contents/Resources"
 
 required_tools=(7zz 7z.so unar lsar tnef)
 
@@ -11,6 +12,22 @@ if [[ ! -d "$APP_BUNDLE" ]]; then
   echo "Missing staged app bundle: $APP_BUNDLE"
   exit 1
 fi
+
+for icon_resource in AppIcon.icns Assets.car AppIcon.icon icon.json; do
+  case "$icon_resource" in
+    icon.json)
+      path="$RESOURCES_DIR/AppIcon.icon/icon.json"
+      ;;
+    *)
+      path="$RESOURCES_DIR/$icon_resource"
+      ;;
+  esac
+
+  if [[ ! -e "$path" ]]; then
+    echo "Missing app icon resource in app bundle: $path"
+    exit 1
+  fi
+done
 
 for tool in "${required_tools[@]}"; do
   path="$TOOLS_DIR/$tool"
@@ -48,4 +65,4 @@ if grep -RIl "$ROOT_DIR" "$APP_BUNDLE" >/dev/null 2>&1; then
   exit 1
 fi
 
-echo "App bundle helper check passed."
+echo "App bundle helper and icon checks passed."
