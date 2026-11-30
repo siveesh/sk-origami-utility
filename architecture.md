@@ -77,3 +77,9 @@ Moving source folders to Trash after successful disk-image creation is optional 
 `script/package_release.sh` builds a release binary, stages `SK Origami.app`, copies resources, bundled helpers, and licenses, verifies the bundle, applies ad-hoc signing for local distribution testing, and writes ZIP, DMG, PKG, and SHA256 checksum artifacts under `dist/releases`.
 
 Notarization is not part of the current local workflow because it requires Apple Developer signing identity and notary credentials.
+
+## DICOM Disc Import
+
+Code lives in `Sources/SKOrigami/Dicom/`: `DicomHeaderParser` (Part-10 header reader for grouping only), `DicomDiscScanner` (read-only walk, magic-based detection), `DicomImportPlan` (Patient/Study/Series folder plan, sanitized and collision-free), `DicomCopyService` (streamed copy, SHA-256 verify, never overwrites, JSON report), `DicomDecoder` (Swift wrapper), `DicomTiffExporter` (ImageIO 16-bit gray TIFF, decodes from the backup copy rather than the disc). `DicomImportStore` and `DicomImportSheet` provide the UI; a new store instance per sheet means no remembered locations.
+
+Decoding uses DCMTK 3.7.1 (BSD-3-Clause) via the `CDicomDecode` C++ target in `Sources/CDicomDecode`, which links prebuilt arm64 static libraries in `vendor/dcmtk` (rebuild with `script/build_dcmtk.sh`). Licenses: `Licenses/DCMTK-COPYRIGHT.txt` and `Licenses/DCMTK-SBOM.spdx.json`. Signed pixel data is offset by +32768 with the rescale intercept adjusted so `slope * stored + intercept` remains the modality value.

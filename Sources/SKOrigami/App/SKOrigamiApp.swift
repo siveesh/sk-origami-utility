@@ -28,6 +28,11 @@ struct SKOrigamiApp: App {
                     workspace.presentFolderImagePanel()
                 }
                 .keyboardShortcut("i")
+
+                Button("Import DICOM Disc...") {
+                    workspace.isShowingDicomImport = true
+                }
+                .keyboardShortcut("d", modifiers: [.command, .shift])
             }
         }
 

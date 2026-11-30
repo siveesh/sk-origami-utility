@@ -49,6 +49,13 @@ struct ContentView: View {
                 .help("Extract an archive. Drops open an archive and show extraction options.")
 
                 Button {
+                    workspace.isShowingDicomImport = true
+                } label: {
+                    Label("DICOM", systemImage: "waveform.path.ecg.rectangle")
+                }
+                .help("Import a DICOM disc into a verified backup.")
+
+                Button {
                     workspace.isShowingPasswordVault = true
                 } label: {
                     Label("Passwords", systemImage: "key")
@@ -63,6 +70,9 @@ struct ContentView: View {
         .sheet(isPresented: $workspace.isShowingExtractSheet) {
             ExtractSheet()
                 .environmentObject(workspace)
+        }
+        .sheet(isPresented: $workspace.isShowingDicomImport) {
+            DicomImportSheet()
         }
         .sheet(isPresented: $workspace.isShowingPasswordVault) {
             VStack(alignment: .leading, spacing: 12) {

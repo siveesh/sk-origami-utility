@@ -99,3 +99,9 @@ The flattened marketing/communication export is stored at `Resources/Images/AppI
 Bundled archive helpers live in `Resources/Tools/darwin-arm64`. License and SBOM files live in `Licenses` and are copied into the app bundle by `script/build_and_run.sh`.
 
 Bundled helpers are Apple Silicon only. `script/verify_bundled_tools.sh` rejects Intel-only helper binaries before the app is built, and `script/verify_app_bundle.sh` confirms the staged `.app` contains copied helpers instead of links back to the project folder.
+
+## DICOM Disc Import
+
+**File > Import DICOM Disc...** (Shift-Cmd-D) or the toolbar DICOM button opens an import sheet. Choose a mounted disc or folder; SK Origami finds DICOM files by their Part-10 header (no DICOMDIR or file extension required), then copies them into `Patient/Study/Series` folders in a backup folder you pick every time. Each file is SHA-256 verified against a fresh read of the copy, nothing is overwritten, and a JSON report is written to the backup folder. Non-DICOM extras (PDF, video, viewers) are copied under `Other/`.
+
+Optionally, images are decoded with the bundled DCMTK libraries and written to `TIFF/` as 16-bit grayscale TIFFs; rescale slope/intercept and window center/width are stored in the TIFF ImageDescription. Ejecting the disc afterward is off by default and only happens after a fully verified copy. The feature is local-only: no network, no logging of patient fields, and the source disc is never written to. Only the first frame of single-sample grayscale images is exported.

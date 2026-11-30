@@ -31,3 +31,4 @@
 - Installed a validated copy of `SK Origami.app` into `/Applications`.
 - Created release artifacts in `dist/releases`: ZIP, DMG, PKG, and SHA256SUMS for version `0.1.0`.
 - Uploaded the project to GitHub at `https://github.com/siveesh/sk-origami-utility` and published release `v0.1.0`.
+- Added DICOM disc import (branch `feature/dicom-disc-import`): scanner, checksummed Patient/Study/Series copy with JSON report, DCMTK 3.7.1 decoding via a C++ shim and vendored static libs, 16-bit grayscale TIFF export, import sheet with per-import backup folder and optional eject (off by default). Design in `docs/DicomDiscImport.md`.
