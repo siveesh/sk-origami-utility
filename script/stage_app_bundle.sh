@@ -51,6 +51,10 @@ if [[ -d "$ROOT_DIR/Resources/Tools" ]]; then
   cp -R "$ROOT_DIR/Resources/Tools" "$APP_RESOURCES/Tools"
 fi
 
+if [[ -d "$ROOT_DIR/Resources/NefTemplates" ]]; then
+  cp -R "$ROOT_DIR/Resources/NefTemplates" "$APP_RESOURCES/NefTemplates"
+fi
+
 if [[ -d "$ROOT_DIR/Licenses" ]]; then
   cp -R "$ROOT_DIR/Licenses" "$APP_RESOURCES/Licenses"
 fi

@@ -56,6 +56,13 @@ struct ContentView: View {
                 .help("Import a DICOM disc into a verified backup.")
 
                 Button {
+                    workspace.isShowingNefExport = true
+                } label: {
+                    Label("NEF", systemImage: "camera.aperture")
+                }
+                .help("Convert images to Nikon NEF raw files.")
+
+                Button {
                     workspace.isShowingPasswordVault = true
                 } label: {
                     Label("Passwords", systemImage: "key")
@@ -73,6 +80,9 @@ struct ContentView: View {
         }
         .sheet(isPresented: $workspace.isShowingDicomImport) {
             DicomImportSheet()
+        }
+        .sheet(isPresented: $workspace.isShowingNefExport) {
+            NefExportSheet()
         }
         .sheet(isPresented: $workspace.isShowingPasswordVault) {
             VStack(alignment: .leading, spacing: 12) {

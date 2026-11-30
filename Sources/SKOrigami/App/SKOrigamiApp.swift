@@ -33,6 +33,11 @@ struct SKOrigamiApp: App {
                     workspace.isShowingDicomImport = true
                 }
                 .keyboardShortcut("d", modifiers: [.command, .shift])
+
+                Button("Convert Images to NEF...") {
+                    workspace.isShowingNefExport = true
+                }
+                .keyboardShortcut("e", modifiers: [.command, .shift])
             }
         }
 

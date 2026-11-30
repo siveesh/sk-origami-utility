@@ -83,3 +83,9 @@ Notarization is not part of the current local workflow because it requires Apple
 Code lives in `Sources/SKOrigami/Dicom/`: `DicomHeaderParser` (Part-10 header reader for grouping only), `DicomDiscScanner` (read-only walk, magic-based detection), `DicomImportPlan` (Patient/Study/Series folder plan, sanitized and collision-free), `DicomCopyService` (streamed copy, SHA-256 verify, never overwrites, JSON report), `DicomDecoder` (Swift wrapper), `DicomTiffExporter` (ImageIO 16-bit gray TIFF, decodes from the backup copy rather than the disc). `DicomImportStore` and `DicomImportSheet` provide the UI; a new store instance per sheet means no remembered locations.
 
 Decoding uses DCMTK 3.7.1 (BSD-3-Clause) via the `CDicomDecode` C++ target in `Sources/CDicomDecode`, which links prebuilt arm64 static libraries in `vendor/dcmtk` (rebuild with `script/build_dcmtk.sh`). Licenses: `Licenses/DCMTK-COPYRIGHT.txt` and `Licenses/DCMTK-SBOM.spdx.json`. Signed pixel data is offset by +32768 with the rescale intercept adjusted so `slope * stored + intercept` remains the modality value.
+
+## Image to NEF
+
+`Sources/CNefEncode` is the C NEF lossless encoder from img2nef (GPL-3.0). `Sources/SKOrigami/Nef/` holds `CameraDatabase` (raw dimensions and black levels), `NefConverter` (resample to the sensor grid, RGGB mosaic, encode, merge into a donor template's TIFF structure and swap in a JPEG preview), and `NefTemplateLibrary` (embedded donors in `Contents/Resources/NefTemplates`, sourced from `Resources/NefTemplates`). `NefExportStore` and `NefExportSheet` provide the UI; inputs are read-only and the output folder is chosen per run.
+
+Dependency embedding: no runtime dependency lives outside the bundle. `verify_app_bundle.sh` audits every Mach-O with `otool -L` and rejects non-system, non-bundle libraries.
