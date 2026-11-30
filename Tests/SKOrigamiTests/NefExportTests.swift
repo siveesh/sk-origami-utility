@@ -51,6 +51,25 @@ final class NefExportTests: XCTestCase {
         XCTAssertEqual(Array(data.prefix(4)), [0x49, 0x49, 0x2A, 0x00], "little-endian TIFF header")
         XCTAssertGreaterThan(data.count, 100_000)
         XCTAssertNotEqual(data, try Data(contentsOf: template))
+
+        // Every embedded JPEG (thumbnail, preview, full-size) must now show the source image,
+        // keep the template slot's dimensions, and fit its slot.
+        let templateSlots = NefConverter.findPreviewSlots(in: try Data(contentsOf: template))
+        let outSlots = NefConverter.findPreviewSlots(in: data)
+        XCTAssertGreaterThanOrEqual(outSlots.count, 3)
+        XCTAssertEqual(outSlots.map { [$0.width, $0.height] }, templateSlots.map { [$0.width, $0.height] })
+        for slot in outSlots {
+            let jpg = data.subdata(in: slot.offset..<slot.offset + slot.length)
+            let src = try XCTUnwrap(CGImageSourceCreateWithData(jpg as CFData, nil))
+            let img = try XCTUnwrap(CGImageSourceCreateImageAtIndex(src, 0, nil))
+            let px = CGContext(data: nil, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 4,
+                               space: CGColorSpace(name: CGColorSpace.sRGB)!,
+                               bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+            px.draw(img, in: CGRect(x: -img.width / 2, y: -img.height / 2, width: img.width, height: img.height))
+            let p = px.data!.bindMemory(to: UInt8.self, capacity: 4)
+            XCTAssertEqual(Int(p[0]), 204, accuracy: 25, "red at \(slot.width)x\(slot.height)")
+            XCTAssertEqual(Int(p[2]), 51, accuracy: 25, "blue at \(slot.width)x\(slot.height)")
+        }
     }
 
     func testUnknownCameraModelIsRejected() async {

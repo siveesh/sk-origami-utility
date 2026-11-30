@@ -261,35 +261,20 @@ class NefConverter {
             throw NefError.tiffParseError("Could not find offsets in template")
         }
         
-        // Embed JPG (Using the largest found slot)
-        if let jpgOffset = offsets.jpgFromRawOffset, let jpgLenLoc = offsets.jpgFromRawLenLoc, let originalLen = offsets.jpgFromRawLen {
-            if let newJpgData = generateEmbeddedJpeg(from: srcImage, maxSize: Int(originalLen)) {
-                let start = Int(jpgOffset)
-                let end = start + newJpgData.count
-                
-                if end <= templateData.count {
-                    templateData.replaceSubrange(start..<end, with: newJpgData)
-                    
-                    // Pad remainder with zeros
-                    if newJpgData.count < Int(originalLen) {
-                        let padStart = start + newJpgData.count
-                        let padEnd = start + Int(originalLen)
-                        // Safety check
-                        if padEnd <= templateData.count {
-                            templateData.replaceSubrange(padStart..<padEnd, with: Data(count: padEnd - padStart))
-                        }
-                    }
-                    
-                    // Update Length Tag
-                    let newLen = UInt32(newJpgData.count)
-                    let lenBytes = withUnsafeBytes(of: newLen.littleEndian) { Data($0) }
-                    if Int(jpgLenLoc) + 4 <= templateData.count {
-                        templateData.replaceSubrange(Int(jpgLenLoc)..<Int(jpgLenLoc)+4, with: lenBytes)
-                    }
-                }
-            }
+        // Replace every embedded JPEG in the template (thumbnail, mid-size preview, full-size
+        // JpgFromRaw), each at its own dimensions, as upstream img2nef does.
+        let previews = findPreviewSlots(in: templateData)
+        for slot in previews {
+            guard let jpg = renderedJpeg(from: srcImage, width: slot.width, height: slot.height,
+                                         maxBytes: slot.length, resizeMode: resizeMode) else { continue }
+            let start = slot.offset
+            guard start + slot.length <= templateData.count else { continue }
+            templateData.replaceSubrange(start..<start + slot.length,
+                                         with: jpg + Data(count: slot.length - jpg.count))
+            let lenBytes = withUnsafeBytes(of: UInt32(jpg.count).littleEndian) { Data($0) }
+            templateData.replaceSubrange(slot.lengthTagLoc..<slot.lengthTagLoc + 4, with: lenBytes)
         }
-        
+
         // Raw Data
         let rawStart = offsets.stripOffset
         let rawLenOffset = offsets.stripByteCountTagOffset
@@ -309,26 +294,42 @@ class NefConverter {
         try newData.write(to: URL(fileURLWithPath: outputPath))
     }
     
-    private static func generateEmbeddedJpeg(from image: CGImage, maxSize: Int) -> Data? {
-        // Try decreasing quality steps until it fits
-        let qualities: [CGFloat] = [0.9, 0.75, 0.6, 0.4, 0.2]
-        
-        for quality in qualities {
-            let outputData = NSMutableData()
-            guard let dest = CGImageDestinationCreateWithData(outputData, UTType.jpeg.identifier as CFString, 1, nil) else { continue }
-            
-            let options: [String: Any] = [kCGImageDestinationLossyCompressionQuality as String: quality]
-            CGImageDestinationAddImage(dest, image, options as CFDictionary)
-            
-            if CGImageDestinationFinalize(dest) {
-                if outputData.length <= maxSize {
-                    return outputData as Data
-                }
+    /// Draws `image` into a width x height canvas (black background), fitting or filling.
+    private static func drawContext(_ image: CGImage, width: Int, height: Int,
+                                    resizeMode: ResizeMode, gray: Bool = false) -> CGContext? {
+        let space = gray ? CGColorSpaceCreateDeviceGray() : CGColorSpace(name: CGColorSpace.sRGB)!
+        let info = gray ? CGImageAlphaInfo.none.rawValue : CGImageAlphaInfo.premultipliedLast.rawValue
+        guard let ctx = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8,
+                                  bytesPerRow: 0, space: space, bitmapInfo: info) else { return nil }
+        ctx.setFillColor(gray ? CGColor(gray: 0, alpha: 1) : CGColor.black)
+        ctx.fill(CGRect(x: 0, y: 0, width: width, height: height))
+        let sw = CGFloat(image.width), sh = CGFloat(image.height)
+        let rw = CGFloat(width) / sw, rh = CGFloat(height) / sh
+        let scale = resizeMode == .full ? max(rw, rh) : min(rw, rh)
+        ctx.interpolationQuality = .high
+        ctx.draw(image, in: CGRect(x: (CGFloat(width) - sw * scale) / 2, y: (CGFloat(height) - sh * scale) / 2,
+                                   width: sw * scale, height: sh * scale))
+        return ctx
+    }
+
+    /// JPEG of the source at the slot's dimensions, re-encoded at falling quality until it fits.
+    private static func renderedJpeg(from image: CGImage, width: Int, height: Int,
+                                     maxBytes: Int, resizeMode: ResizeMode) -> Data? {
+        for sizeFactor in [1.0, 0.75, 0.5] as [Double] {
+            let w = max(Int(Double(width) * sizeFactor), 1), h = max(Int(Double(height) * sizeFactor), 1)
+            guard let rendered = drawContext(image, width: w, height: h, resizeMode: resizeMode, gray: false)?.makeImage()
+            else { continue }
+            for quality in [0.92, 0.85, 0.75, 0.6, 0.45, 0.3, 0.15] as [CGFloat] {
+                let out = NSMutableData()
+                guard let dest = CGImageDestinationCreateWithData(out, UTType.jpeg.identifier as CFString, 1, nil) else { continue }
+                CGImageDestinationAddImage(dest, rendered,
+                    [kCGImageDestinationLossyCompressionQuality as String: quality] as CFDictionary)
+                if CGImageDestinationFinalize(dest), out.length <= maxBytes { return out as Data }
             }
         }
         return nil
     }
-    
+
     // --- 5. ROBUST TIFF PARSER ---
     
     struct TiffOffsets {
@@ -471,5 +472,43 @@ class NefConverter {
         }
         
         return nil
+    }
+
+    // --- 6. PREVIEW SLOT DISCOVERY ---
+
+    struct JpegSlot { let offset: Int; let length: Int; let lengthTagLoc: Int; let width: Int; let height: Int }
+
+    /// Walks IFD0, SubIFDs and chained IFDs and returns every embedded JPEG (tags 0x201/0x202).
+    static func findPreviewSlots(in data: Data) -> [JpegSlot] {
+        func r16(_ o: Int) -> Int { o + 2 <= data.count ? Int(data[o]) | Int(data[o + 1]) << 8 : 0 }
+        func r32(_ o: Int) -> Int { o + 4 <= data.count ? r16(o) | r16(o + 2) << 16 : 0 }
+        guard data.count > 8, data[0] == 0x49, data[1] == 0x49 else { return [] }
+
+        var jpegs: [JpegSlot] = []
+        var queue = [r32(4)], seen = Set<Int>()
+        while !queue.isEmpty {
+            let ifd = queue.removeFirst()
+            guard ifd > 0, ifd + 2 <= data.count, seen.insert(ifd).inserted else { continue }
+            let n = r16(ifd)
+            var tags: [Int: (count: Int, value: Int, loc: Int)] = [:]
+            for i in 0..<n {
+                let o = ifd + 2 + 12 * i
+                tags[r16(o)] = (r32(o + 4), r32(o + 8), o + 8)
+            }
+            if let subs = tags[0x014a] {
+                queue.append(contentsOf: subs.count == 1 ? [subs.value] : (0..<subs.count).map { r32(subs.value + 4 * $0) })
+            }
+            queue.append(r32(ifd + 2 + 12 * n))
+
+            if let off = tags[0x0201], let len = tags[0x0202], off.value + len.value <= data.count, len.value > 0 {
+                let slice = data.subdata(in: off.value..<off.value + len.value)
+                if let src = CGImageSourceCreateWithData(slice as CFData, nil),
+                   let props = CGImageSourceCopyPropertiesAtIndex(src, 0, nil) as? [CFString: Any],
+                   let w = props[kCGImagePropertyPixelWidth] as? Int, let h = props[kCGImagePropertyPixelHeight] as? Int {
+                    jpegs.append(JpegSlot(offset: off.value, length: len.value, lengthTagLoc: len.loc, width: w, height: h))
+                }
+            }
+        }
+        return jpegs
     }
 }
