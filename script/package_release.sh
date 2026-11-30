@@ -11,6 +11,7 @@ export APP_VERSION="$VERSION"
 export APP_BUILD="${APP_BUILD:-${VERSION//./}}"
 # SIGN_IDENTITY: Developer ID Application identity; "-" falls back to ad-hoc signing.
 SIGN_IDENTITY="${SIGN_IDENTITY:-Developer ID Application: Siveesh Kodapully (MURZTM33SD)}"
+INSTALLER_IDENTITY="${INSTALLER_IDENTITY:-Developer ID Installer: Siveesh Kodapully (MURZTM33SD)}"
 
 cd "$ROOT_DIR"
 bash "$ROOT_DIR/script/verify_bundled_tools.sh"
@@ -49,7 +50,11 @@ if [[ "$SIGN_IDENTITY" != "-" ]]; then
 fi
 
 rm -f "$RELEASE_DIR/SK-Origami-$VERSION-macOS-arm64.pkg"
-/usr/bin/productbuild \
+PKG_SIGN_ARGS=()
+if [[ "$SIGN_IDENTITY" != "-" ]]; then
+  PKG_SIGN_ARGS=(--sign "$INSTALLER_IDENTITY" --timestamp)
+fi
+/usr/bin/productbuild "${PKG_SIGN_ARGS[@]}" \
   --component "$APP_BUNDLE" /Applications \
   "$RELEASE_DIR/SK-Origami-$VERSION-macOS-arm64.pkg"
 
