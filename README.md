@@ -88,7 +88,7 @@ swift test
 
 ## Icon
 
-The app icon source is stored as an Apple Icon Composer document at `Resources/AppIcon.icon`. It uses a single layered Liquid Glass structure with separate glass depths for the folded-paper origami mark, archive color fan, rear glass folds, and zipper/specular detail. The document includes Default, Dark, and tinted/mono appearance behavior through Icon Composer specializations.
+The app icon source is stored as an Apple Icon Composer document at `Resources/AppIcon.icon`: a teal folded-paper diamond with a zipper down the centre fold, built from three glass layers (paper sheet, fold facets, zipper). It defines explicit Default (light), Dark and Tinted fills, and the glass layers render correctly in the system Clear styles. Preview any appearance with Icon Composer's `ictool --export-image --rendition <Default|Dark|ClearLight|ClearDark|TintedLight|TintedDark>`.
 
 `script/stage_app_bundle.sh` compiles the `.icon` document with `actool` when the installed Xcode toolchain supports it, copies the layered `AppIcon.icon` document into the app bundle, writes `Assets.car`, and keeps `Resources/AppIcon.icns` as the compatibility fallback.
 
